@@ -245,47 +245,10 @@ cd VertigoCaffeMenu/ClientApp
 npm run build
 ```
 
----
-
-## Troubleshooting
-
-### Frontend keeps spinning/loading
-- confirm backend is running
-- confirm `REACT_APP_API_BASE_URL` points to backend URL (`7022` by default)
-- check browser network tab for failed `/customer/home/proizvodi` calls
-
-### `404` on `/customer/home/proizvodi`
-- proxy is targeting wrong host/port
-- verify `setupProxy.js` target resolution and env values
-
-### Identity service resolution errors
-- ensure all identity dependencies use `ApplicationUser` consistently
-- mixed generic types (`IdentityUser` vs `ApplicationUser`) will break DI activation
-
-### SQL/migration issues
-- validate `DefaultConnection`
-- ensure LocalDB is available
-- verify migrations are applied on startup through initializer
-
-### File lock build errors (`MSB3027` / `MSB3021`)
-- stop running backend process before rebuilding
-- restart Visual Studio if DLL remains locked
-
----
-
-## Quality Notes and Technical Debt
-
-- The project currently targets `net7.0`, which is out of support.
-- Upgrading backend projects to `net8.0` should be prioritized.
-- Nullable warnings are still present in multiple model/controller files and can be cleaned up incrementally.
-- There are historical/experimental folders in the repository; active QR stack is:
-  - `VertigoCaffe`
-  - `VertigoCaffeMenu/ClientApp`
-
----
 
 ## Roadmap Suggestions
 
+```
 - migrate to `.NET 8`
 - add automated API and UI smoke tests
 - introduce centralized logging/telemetry (Serilog + OpenTelemetry)
